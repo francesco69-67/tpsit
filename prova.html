@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuratore PC | Tech Builder</title>
+    <!-- Inclusione Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Icone Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* Sfondo e Testo Dark Mode Globale */
+        body {
+            background-color: #222702; /* Sfondo molto scuro */
+            color: #f8f7f7; /* Testo chiaro */
+            font-family: 'Inter', sans-serif;
+            padding-bottom: 0; /* Verrà regolato dal media query per il footer mobile */
+        }
+
+        /* Header più scuro */
+        .header-dark {
+            background-color: #0d0d0d;
+            border-bottom: 1px solid #2e2e2e;
+        }
+        
+        /* Navigazione Hover */
+        .hover-accent:hover {
+            color: #f6ff00 !important; /* Giallo elettrico */
+        }
+
+        /* Colore Accento */
+        .text-accent {
+            color: #eb0fe0; /* Viola Elettrico */
+        }
+        .btn-accent {
+            background-color: #e5ff00;
+            border-color: #e5ff00;
+            color: #0d0d0d;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .btn-accent:hover {
+            background-color: #c4d800;
+            border-color: #c4d800;
+            color: #0d0d0d;
+        }
+        
+        /* Stile Card Componente */
+        .part-card {
+            background-color: #000000;
+            border: 2px solid #000000;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            min-width: 280px; /* Larghezza fissa per il carousel */
+        }
+        .part-card:hover {
+            border-color: #eb0fe0;
+            box-shadow: 0 0 10px rgba(235, 15, 224, 0.5);
+        }
+        
+        /* Card Selezionata */
+        .part-card.selected {
+            border-color: #e5ff00;
+            background-color: #0b0101a6;
+            box-shadow: 0 0 15px rgba(229, 255, 0, 0.8);
+        }
+        
+        /* Stile Riepilogo */
+        .summary-card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 0.5rem;
+        }
+        .summary-item {
+            background-color: #000000;
+            border-radius: 0.3rem;
+        }
+
+        /* Scorrimento orizzontale moderno (per la lista dei prodotti) */
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            /* Nasconde barra di scorrimento su alcuni browser per un look più pulito, mantenendo la funzionalità */
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background-color: #333333;
+            border-radius: 10px;
+        }
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background-color: #1e1e1e;
+        }
+        
+        /* Riepilogo Fisso SOLO per Desktop */
+        .summary-card-desktop-only {
+            display: none; /* Nascosto per default */
+        }
+
+        /* Footer Mobile Fisso */
+        .fixed-mobile-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #0d0d0d; /* Sfondo scuro per il contrasto */
+            border-top: 2px solid #eb0fe0; /* Bordo Acceso */
+            z-index: 1030;
+            display: none; /* Nascosto per default */
+            padding: 0.75rem 1.5rem;
+        }
+
+        /* Media Query: Ottimizzazione Mobile (sotto 992px) */
+        @media (max-width: 991.98px) {
+            /* Mostra il footer mobile */
+            .fixed-mobile-footer {
+                display: block;
+            }
+            /* Nascondi il riepilogo desktop */
+            .summary-card-desktop-only {
+                display: none !important;
+            }
+            /* Aggiunge spazio sotto il contenuto per il footer fisso */
+            body {
+                padding-bottom: 80px; 
+            }
+        }
+        
+        /* Media Query: Mostra riepilogo desktop e rendilo sticky (sopra 992px) */
+        @media (min-width: 992px) {
+             .summary-card-desktop-only {
+                display: block !important;
+                position: sticky;
+                top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="pb-5">
+
+    <!-- Header / Navigazione -->
+    <header class="header-dark shadow sticky-top">
+        <div class="container py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h3 mb-0 fw-bold text-accent">
+                    TECH BUILDER <span class="text-white-50 fs-6 d-none d-sm-inline">| Configura il tuo PC</span>
+                </h1>
+                <nav class="d-none d-md-block">
+                    <a href="#" class="text-white-50 mx-3 text-decoration-none hover-accent">Home</a>
+                    <a href="#" class="text-white-50 mx-3 text-decoration-none hover-accent">Prodotti</a>
+                    <a href="#" class="text-white-50 mx-3 text-decoration-none hover-accent">Contatti</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenuto Principale: Layout Responsivo -->
+    <main class="container my-4 my-md-5">
+        <div class="row g-4 g-lg-5">
+
+            <!-- Colonna Selettore Componenti (8/12) -->
+            <div class="col-lg-8">
+                <h2 class="fs-3 fw-bold mb-4 pb-2 border-bottom border-secondary text-white">Seleziona i Componenti</h2>
+                
+                <div id="component-selector">
+                    <!-- Le card dei componenti saranno inserite qui dal JS -->
+                </div>
+            </div>
+
+            <!-- Colonna Riepilogo Build (4/12) - VISIBILE SOLO SU DESKTOP -->
+            <div class="col-lg-4 d-none d-lg-block">
+                <div class="summary-card-desktop-only summary-card p-4 rounded-3 shadow-lg">
+                    <h2 class="fs-4 fw-bold mb-4 pb-2 border-bottom border-secondary text-white">Riepilogo Costruzione</h2>
+                    
+                    <!-- Lista Parti Selezionate -->
+                    <div id="summary-list" class="mb-4">
+                        <!-- Riepilogo sarà inserito qui dal JS -->
+                    </div>
+
+                    <!-- Totale -->
+                    <div class="pt-3 border-top border-info">
+                        <div class="d-flex justify-content-between align-items-center fw-bold">
+                            <span class="fs-5">Totale Stimato:</span>
+                            <span id="total-cost" class="fs-2 fw-bolder text-accent">€ 0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Pulsante di Checkout/Salvataggio -->
+                    <button class="btn btn-accent w-100 mt-4 py-2 rounded-pill" data-bs-toggle="modal" data-bs-target="#checkoutModal">
+                        Finalizza la Build e Ordina
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FIXED MOBILE FOOTER (VISIBILE SOLO SU SCHERMI PICCOLI) -->
+    <div class="fixed-mobile-footer shadow-lg">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <span class="text-secondary small d-block">Totale Build:</span>
+                <span id="mobile-total-cost" class="fs-4 fw-bolder text-accent">€ 0.00</span>
+            </div>
+            <button class="btn btn-accent py-2 px-4 rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#checkoutModal">
+                Finalizza <i class="bi bi-cart-fill ms-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal di Checkout -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-white" style="background-color: #1e1e1e; border: 1px solid #eb0fe0;">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title text-accent fw-bold" id="checkoutModalLabel">Congratulazioni! Build Completata!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>La tua configurazione PC è completa. Il costo totale della build è:</p>
+                    <div class="text-center my-3">
+                        <h3 id="modal-total-cost" class="fw-bolder fs-1 text-success">€ 0.00</h3>
+                    </div>
+                    <p class="small text-secondary">
+                        Nota: Questo è un prototipo. In un'app reale, qui verrebbe visualizzato un riepilogo dettagliato e i passaggi per l'acquisto.
+                    </p>
+                </div>
+                <div class="modal-footer border-top border-secondary">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Torna alla Configurazione</button>
+                    <button type="button" class="btn btn-accent rounded-pill">Procedi all'Ordine</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="header-dark py-3 mt-5 text-center text-secondary">
+        &copy; 2025 Tech Builder. Progettato con Bootstrap 5 in Modalità Scura.
+    </footer>
+
+    <!-- Inclusione Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // --- Dati Componenti ---
+        const categoriesData = [
+            {
+                name: 'Processore (CPU)',
+                key: 'cpu',
+                icon: 'bi-cpu-fill',
+                products: [
+                    { id: 101, name: 'Intel Core i9-14900K', price: 659.99, description: 'Il top di gamma per prestazioni estreme.' },
+                    { id: 102, name: 'AMD Ryzen 7 7800X3D', price: 389.99, description: 'Miglior CPU da gioco con 3D V-Cache.' },
+                    { id: 103, name: 'Intel Core i5-14600K', price: 319.99, description: 'Ottimo rapporto qualità-prezzo per gaming.' },
+                ],
+            },
+            {
+                name: 'Scheda Madre (Motherboard)',
+                key: 'motherboard',
+                icon: 'bi-motherboard-fill',
+                products: [
+                    { id: 601, name: 'ASUS ROG Z790-F', price: 429.99, description: 'Scheda di fascia alta per overclocking e connettività.' },
+                    { id: 602, name: 'MSI MAG B650 Tomahawk', price: 219.99, description: 'Ottima scheda B650 per Ryzen con buon VRM.' },
+                    { id: 603, name: 'Gigabyte B760M Gaming', price: 149.99, description: 'Opzione Micro-ATX bilanciata per Intel.' },
+                ],
+            },
+            {
+                name: 'Scheda Video (GPU)',
+                key: 'gpu',
+                icon: 'bi-gpu-card',
+                products: [
+                    { id: 201, name: 'NVIDIA RTX 4090', price: 1899.99, description: 'Prestazioni 4K senza compromessi.' },
+                    { id: 202, name: 'AMD Radeon RX 7900 XT', price: 799.99, description: 'Potente scheda video per gioco in 1440p.' },
+                    { id: 203, name: 'NVIDIA RTX 4070 Ti', price: 819.99, description: 'Ottimo equilibrio tra potenza e consumi.' },
+                ],
+            },
+            {
+                name: 'Memoria RAM',
+                key: 'ram',
+                icon: 'bi-memory',
+                products: [
+                    { id: 301, name: 'DDR5 32GB (6000MHz)', price: 119.99, description: 'Kit veloce per il gaming ad alta frequenza.' },
+                    { id: 302, name: 'DDR4 16GB (3200MHz)', price: 49.99, description: 'Standard di memoria solido e affidabile.' },
+                ],
+            },
+            {
+                name: 'Raffreddamento (Cooler)',
+                key: 'cooler',
+                icon: 'bi-fan',
+                products: [
+                    { id: 701, name: 'Liquid Cooler 360mm AIO', price: 149.99, description: 'Raffreddamento a liquido ad alte prestazioni.' },
+                    { id: 702, name: 'Air Cooler Dual Tower', price: 89.99, description: 'Dissipatore ad aria silenzioso ed efficiente.' },
+                ],
+            },
+            {
+                name: 'Archiviazione (SSD)',
+                key: 'storage',
+                icon: 'bi-device-ssd-fill',
+                products: [
+                    { id: 401, name: 'SSD NVMe M.2 2TB', price: 129.99, description: 'Velocità fulminea per caricamenti istantanei.' },
+                    { id: 402, name: 'SSD SATA 1TB', price: 69.99, description: 'Archiviazione secondaria per i tuoi dati.' },
+                ],
+            },
+            {
+                name: 'Case',
+                key: 'case',
+                icon: 'bi-box-seam-fill',
+                products: [
+                    { id: 501, name: 'NZXT H9 Flow (Black)', price: 159.99, description: 'Case elegante con pannelli in vetro.' },
+                    { id: 502, name: 'Lian Li Lancool 216', price: 99.99, description: 'Case mid-tower ottimizzato per la ventilazione.' },
+                ],
+            },
+        ];
+
+        // Stato delle parti selezionate
+        let selectedParts = {
+            cpu: null,
+            motherboard: null,
+            gpu: null,
+            ram: null,
+            cooler: null,
+            storage: null,
+            case: null,
+        };
+
+        /**
+         * Formatta il prezzo in valuta EUR.
+         * @param {number} price Il prezzo da formattare.
+         * @returns {string} Il prezzo formattato con simbolo €.
+         */
+        const formatCurrency = (price) => {
+            return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(price);
+        };
+
+        /**
+         * Calcola il costo totale sommando i prezzi delle parti selezionate e aggiorna tutti gli elementi Total.
+         */
+        const calculateTotal = () => {
+            let total = 0;
+            for (const key in selectedParts) {
+                if (selectedParts[key]) {
+                    total += selectedParts[key].price;
+                }
+            }
+            const formattedTotal = formatCurrency(total);
+            
+            // Aggiorna il costo nel riepilogo desktop
+            const desktopTotalEl = document.getElementById('total-cost');
+            if (desktopTotalEl) {
+                desktopTotalEl.textContent = formattedTotal;
+            }
+
+            // Aggiorna il costo nel modale
+            const modalTotalEl = document.getElementById('modal-total-cost');
+            if (modalTotalEl) {
+                modalTotalEl.textContent = formattedTotal;
+            }
+
+            // Aggiorna il costo nel footer mobile fisso (NUOVO)
+            const mobileTotalEl = document.getElementById('mobile-total-cost');
+            if (mobileTotalEl) {
+                mobileTotalEl.textContent = formattedTotal;
+            }
+        };
+
+        /**
+         * Gestisce la selezione di un componente.
+         * @param {string} categoryKey Chiave della categoria (es. 'cpu').
+         * @param {Object} part Il componente selezionato.
+         */
+        const selectPart = (categoryKey, part) => {
+            selectedParts[categoryKey] = part;
+            renderAll();
+        };
+
+        /**
+         * Rimuove un componente dalla selezione.
+         * @param {string} categoryKey Chiave della categoria.
+         */
+        const deselectPart = (categoryKey) => {
+            selectedParts[categoryKey] = null;
+            renderAll();
+        };
+
+        /**
+         * Genera l'HTML per un singolo componente (card).
+         * @param {string} categoryKey Chiave della categoria.
+         * @param {Object} part Il componente.
+         * @returns {string} HTML della card.
+         */
+        const createPartCard = (categoryKey, part) => {
+            const isSelected = selectedParts[categoryKey]?.id === part.id;
+            const selectedClass = isSelected ? 'selected' : '';
+
+            // Importante: le stringhe JSON passate a onclick devono avere apici singoli
+            // L'uso di JSON.stringify, seguito da replace per gli apici, garantisce che l'oggetto sia ben formato.
+            const partJsonString = JSON.stringify(part).replace(/"/g, "'");
+
+            return `
+                <div class="part-card rounded-3 shadow p-3 ${selectedClass} flex-shrink-0" onclick="selectPart('${categoryKey}', ${partJsonString})">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <i class="bi ${categoriesData.find(c => c.key === categoryKey).icon} fs-3 text-accent"></i>
+                        ${isSelected ? '<span class="badge rounded-pill bg-info text-dark">SELEZIONATO</span>' : ''}
+                    </div>
+                    <h5 class="text-white fw-bold mb-1 text-truncate">${part.name}</h5>
+                    <p class="text-secondary small mb-3">${part.description}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fs-4 fw-bolder text-success">${formatCurrency(part.price)}</span>
+                        ${!isSelected ? `
+                            <button class="btn btn-sm btn-outline-info rounded-pill" onclick="event.stopPropagation(); selectPart('${categoryKey}', ${partJsonString})">
+                                Aggiungi
+                            </button>` : ''
+                        }
+                    </div>
+                </div>
+            `;
+        };
+
+        /**
+         * Genera l'HTML per la sezione di riepilogo.
+         */
+        const renderSummary = () => {
+            const summaryListEl = document.getElementById('summary-list');
+            
+            // Assicurati che l'elemento esista (è nascosto su mobile, ma il JS lo popola lo stesso)
+            if (!summaryListEl) return;
+            
+            summaryListEl.innerHTML = '';
+            
+            let summaryHTML = '';
+            const categoryNames = {
+                'cpu': 'CPU', 
+                'motherboard': 'Scheda Madre', 
+                'gpu': 'GPU', 
+                'ram': 'RAM', 
+                'cooler': 'Raffreddamento', 
+                'storage': 'Archiviazione', 
+                'case': 'Case'
+            };
+
+            for (const key in selectedParts) {
+                const part = selectedParts[key];
+                const partName = categoryNames[key];
+                
+                summaryHTML += `
+                    <div class="d-flex justify-content-between align-items-center summary-item p-3 rounded mb-3">
+                        <div class="small fw-medium">
+                            ${partName}: 
+                            <span class="fw-bold text-white">${part ? part.name : 'Nessuna selezione'}</span>
+                        </div>
+                        ${part ? `
+                            <div class="d-flex align-items-center">
+                                <span class="text-success small fw-semibold me-3">${formatCurrency(part.price)}</span>
+                                <button class="btn btn-sm p-0 text-danger" onclick="deselectPart('${key}')" aria-label="Rimuovi ${partName}">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        ` : '<span class="badge bg-secondary">Aggiungi</span>'}
+                    </div>
+                `;
+            }
+            summaryListEl.innerHTML = summaryHTML;
+        };
+
+        /**
+         * Esegue il rendering di tutte le sezioni di selezione.
+         */
+        const renderSelectors = () => {
+            const selectorContainer = document.getElementById('component-selector');
+            selectorContainer.innerHTML = '';
+
+            categoriesData.forEach(category => {
+                const partsHTML = category.products.map(part => createPartCard(category.key, part)).join('');
+                
+                const categoryHTML = `
+                    <div class="bg-dark rounded-3 p-4 shadow-lg mb-4">
+                        <h3 class="fs-5 fw-semibold mb-4 d-flex align-items-center text-accent">
+                            <i class="bi ${category.icon} fs-4 me-3"></i>
+                            ${category.name}
+                        </h3>
+                        <div class="horizontal-scroll">
+                            ${partsHTML}
+                        </div>
+                    </div>
+                `;
+                selectorContainer.innerHTML += categoryHTML;
+            });
+        };
+
+        /**
+         * Funzione principale di rendering che aggiorna l'intera UI.
+         */
+        const renderAll = () => {
+            renderSelectors();
+            renderSummary();
+            calculateTotal();
+        };
+
+        // Inizializza l'applicazione al caricamento della finestra
+        window.onload = renderAll;
+    </script>
+</body>
+</html>
