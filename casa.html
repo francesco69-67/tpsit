@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LuxEstate | Mobile Luxury Experience</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --gold: #c5a059; --dark: #080808; --card-bg: #111111; --glass: rgba(255, 255, 255, 0.03); }
+        
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--dark); color: #e0e0e0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h5, .navbar-brand { font-family: 'Cinzel', serif; letter-spacing: 1px; }
+
+        /* --- SPOTLIGHT (Solo per Desktop) --- */
+        @media (hover: hover) {
+            #spotlight {
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                pointer-events: none; z-index: 9999;
+                background: radial-gradient(circle 150px at var(--x) var(--y), rgba(197, 160, 89, 0.1), transparent 80%);
+            }
+        }
+
+        /* --- NAVBAR & TOP BAR --- */
+        .top-bar { background: #000; font-size: 0.6rem; letter-spacing: 1px; padding: 8px 0; border-bottom: 1px solid #1a1a1a; }
+        .navbar { backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .navbar-toggler { border: none !important; padding: 0; }
+        .navbar-toggler:focus { box-shadow: none; }
+
+        /* --- HERO MOBILE OPTIMIZED --- */
+        .hero { 
+            min-height: 70vh; display: flex; align-items: center; 
+            background: linear-gradient(rgba(0,0,0,0.7), var(--dark)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80');
+            background-size: cover; background-position: center;
+            padding: 80px 20px;
+        }
+        .hero h1 { font-size: calc(1.8rem + 1.5vw); line-height: 1.2; }
+        
+        /* --- GLOW BUTTON --- */
+        @keyframes luxury-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(197, 160, 89, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(197, 160, 89, 0.6); }
+        }
+        .btn-glow {
+            background: var(--gold) !important; border: none !important; color: #000 !important;
+            font-weight: 700; text-transform: uppercase; animation: luxury-glow 2s infinite;
+        }
+
+        /* --- CARDS --- */
+        .property-card { background: var(--card-bg); border: 1px solid #1a1a1a; margin-bottom: 20px; }
+        .details-box { background: rgba(0,0,0,0.8); border-radius: 8px; padding: 12px; margin-top: 10px; }
+        .detail-row { font-size: 0.75rem; display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #222; }
+
+        /* --- MOBILE LAYOUT FIXES --- */
+        @media (max-width: 768px) {
+            .glass-panel { padding: 25px 15px; }
+            .service-card { padding: 20px; margin-bottom: 10px; }
+            .input-group { flex-direction: column; gap: 10px; background: transparent !important; box-shadow: none !important; }
+            #cityInput { border-radius: 4px !important; text-align: center; }
+            .btn-glow { width: 100%; border-radius: 4px !important; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="spotlight"></div>
+
+<div class="top-bar text-center text-secondary">
+    <div class="container d-flex justify-content-center justify-content-md-between">
+        <span class="small">MILAN 10:54 | DUBAI 13:54</span>
+        <span class="d-none d-md-block">PRIVATE BROKERAGE</span>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand fs-4" href="#">LUX<span style="color:var(--gold)">ESTATE</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <i class="bi bi-list text-gold fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav ms-auto text-center pt-3 pt-lg-0">
+                <li class="nav-item"><a class="nav-link py-3 py-lg-0" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link py-3 py-lg-0" href="#collezioni">Catalog</a></li>
+                <li class="nav-item"><a class="nav-link py-3 py-lg-0" href="#matcher">AI Matcher</a></li>
+                <li class="nav-item pt-2 pt-lg-0"><a class="btn btn-outline-warning w-100 rounded-0" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">LOGIN</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="mb-3">L'Arte di Abitare <br> l'Esclusività</h1>
+        <p class="small text-uppercase mb-5 text-secondary" style="letter-spacing: 3px;">Proprietà Off-Market Selezionate</p>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="input-group">
+                    <input type="text" id="cityInput" class="form-control py-3" placeholder="In quale città cerchi?">
+                    <button class="btn btn-glow" onclick="searchHomes()">CERCA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="collezioni" class="container py-5">
+    <div class="text-center mb-4">
+        <h2 class="h3">Private Catalog</h2>
+        <div style="width: 50px; height: 1px; background: var(--gold); margin: 15px auto;"></div>
+    </div>
+    <div id="results" class="row">
+        </div>
+</section>
+
+<section id="matcher" class="container py-4">
+    <div class="glass-panel text-center border p-4">
+        <h3 class="h5 mb-3">AI Asset Matcher</h3>
+        <p class="small text-secondary mb-4">Analisi rapida del tuo profilo.</p>
+        <div class="d-flex flex-column flex-md-row justify-content-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm rounded-0 py-2" onclick="aiMatch('Investment')">INVESTIMENTO</button>
+            <button class="btn btn-outline-secondary btn-sm rounded-0 py-2" onclick="aiMatch('Life')">RESIDENZA</button>
+        </div>
+        <div id="ai-result" class="mt-3 text-gold small fw-bold"></div>
+    </div>
+</section>
+
+<section id="servizi" class="container py-5">
+    <div class="row g-2 text-center">
+        <div class="col-6 col-md-4">
+            <div class="service-card" onclick="toggleService('safety')">
+                <i class="bi bi-shield-check fs-2 text-gold"></i>
+                <p class="small mt-2 mb-0">Legal Shield</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="service-card" onclick="toggleService('vr')">
+                <i class="bi bi-camera-video fs-2 text-gold"></i>
+                <p class="small mt-2 mb-0">VR Tour</p>
+            </div>
+        </div>
+    </div>
+    <div id="service-info" class="mt-3 p-3 border border-secondary text-center" style="display:none; font-size: 0.85rem;">
+        <p id="service-title" class="text-gold mb-1 fw-bold"></p>
+        <p id="service-desc" class="text-secondary mb-0"></p>
+    </div>
+</section>
+
+<footer class="py-4 bg-black text-center mt-5">
+    <p class="text-secondary" style="font-size: 0.65rem;">LUXESTATE © 2026 | GLOBAL NETWORK</p>
+</footer>
+
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered mx-3">
+        <div class="modal-content p-4">
+            <h4 class="text-center mb-4">Area Membri</h4>
+            <form>
+                <input type="email" class="form-control mb-3 py-2" placeholder="Email">
+                <input type="password" class="form-control mb-4 py-2" placeholder="Password">
+                <button class="btn btn-glow w-100 py-2">ACCEDI</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+const homes = [
+    { city: "milano", type: "Penthouse Forest", price: "€ 5.2M", size: "240 m²", beds: "3", energy: "A+", img: "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=800" },
+    { city: "roma", type: "Villa Parioli", price: "€ 9.8M", size: "600 m²", beds: "6", energy: "B", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800" },
+    { city: "dubai", type: "Sky Mansion", price: "€ 15M", size: "850 m²", beds: "5", energy: "A", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800" }
+];
+
+// Spotlight logic (solo mouse)
+document.addEventListener('mousemove', e => {
+    document.body.style.setProperty('--x', e.clientX + 'px');
+    document.body.style.setProperty('--y', e.clientY + 'px');
+});
+
+function searchHomes() {
+    const query = document.getElementById("cityInput").value.toLowerCase().trim();
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+    
+    const filtered = homes.filter(h => h.city.includes(query) || query === "");
+    
+    filtered.forEach((h, i) => {
+        results.innerHTML += `
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="property-card">
+                <img src="${h.img}" class="w-100" style="height:220px; object-fit:cover">
+                <div class="p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-gold text-uppercase">${h.city}</small>
+                        <span class="fw-bold">${h.price}</span>
+                    </div>
+                    <h5 class="h6 my-2">${h.type}</h5>
+                    <button class="btn btn-outline-light btn-sm w-100 mt-2" data-bs-toggle="collapse" data-bs-target="#spec${i}">Info Tecniche</button>
+                    <div class="collapse" id="spec${i}">
+                        <div class="details-box">
+                            <div class="detail-row"><span>Mq</span><span>${h.size}</span></div>
+                            <div class="detail-row"><span>Suites</span><span>${h.beds}</span></div>
+                            <div class="detail-row border-0"><span>Classe</span><span>${h.energy}</span></div>
+                        </div>
+                        <button class="btn btn-glow btn-sm w-100 mt-3 py-2">Richiedi Dossier</button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    });
+}
+
+function aiMatch(type) {
+    const out = document.getElementById('ai-result');
+    out.innerText = "Scanning portfolio...";
+    setTimeout(() => {
+        const item = homes[Math.floor(Math.random() * homes.length)];
+        out.innerHTML = `MATCH: ${item.type} (${item.city.toUpperCase()})`;
+    }, 1000);
+}
+
+function toggleService(s) {
+    const box = document.getElementById('service-info');
+    const data = {
+        safety: ["Legal Shield", "Audit tecnico e notarile completo."],
+        vr: ["VR Experience", "Visita 3D immersiva da mobile."]
+    };
+    document.getElementById('service-title').innerText = data[s][0];
+    document.getElementById('service-desc').innerText = data[s][1];
+    box.style.display = 'block';
+}
+
+window.onload = searchHomes;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
